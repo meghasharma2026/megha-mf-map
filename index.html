@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>US Multifamily Investment Map</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>US Multifamily Investment Map</h1>
+  <div class="scenario">
+    <label>Scenario:
+      <select id="scenario">
+        <optgroup label="Composite">
+          <option value="composite">Composite score</option>
+        </optgroup>
+        <optgroup label="Categories">
+          <option value="economics">Economics (blended)</option>
+          <option value="housing_policy">Housing policy</option>
+          <option value="env_policy">Environmental policy</option>
+          <option value="climate">Climate risk (inverted)</option>
+          <option value="insurance">Insurance risk (inverted)</option>
+        </optgroup>
+        <optgroup label="Economics breakdown">
+          <option value="population">— Population growth</option>
+          <option value="employment">— Employment growth</option>
+          <option value="income">— Income growth</option>
+          <option value="rent">— Rent growth</option>
+          <option value="vacancy">— Vacancy (inv)</option>
+          <option value="tx_volume">— Transaction volume</option>
+          <option value="biz_starts">— New business starts</option>
+          <option value="education">— Educational attainment</option>
+        </optgroup>
+      </select>
+    </label>
+  </div>
+</header>
+
+<aside id="weights">
+  <h2>Composite weights</h2>
+  <div class="w-row"><label>Economics</label><input type="range" min="0" max="100" value="50" data-key="economics"><span class="w-val">50</span></div>
+  <div class="w-row"><label>Housing policy</label><input type="range" min="0" max="100" value="12" data-key="housing_policy"><span class="w-val">12</span></div>
+  <div class="w-row"><label>Env policy</label><input type="range" min="0" max="100" value="13" data-key="env_policy"><span class="w-val">13</span></div>
+  <div class="w-row"><label>Climate (inv)</label><input type="range" min="0" max="100" value="12" data-key="climate"><span class="w-val">12</span></div>
+  <div class="w-row"><label>Insurance (inv)</label><input type="range" min="0" max="100" value="13" data-key="insurance"><span class="w-val">13</span></div>
+  <p class="hint">Sliders auto-normalize to 100%. Climate &amp; insurance are inverted (lower risk = higher score).</p>
+  <div id="legend"></div>
+</aside>
+
+<main id="map"></main>
+
+<div id="tooltip" class="tt"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/scores.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
